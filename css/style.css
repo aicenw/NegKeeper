@@ -140,6 +140,13 @@ button, select {
   margin-right: 8px;
 }
 
+.match-type-group {
+  display: flex;
+  gap: 12px;
+  margin: 8px 0;
+  font-size: 13px;
+}
+
 .badge {
   display: inline-block;
   background: var(--color-accent);
