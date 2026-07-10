@@ -140,6 +140,14 @@ button, select {
   margin-right: 8px;
 }
 
+.toolbar {
+  display: flex;
+  gap: 12px;
+  padding: 0 16px 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
 .match-type-group {
   display: flex;
   gap: 12px;
