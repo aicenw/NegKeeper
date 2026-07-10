@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseKeyword, applyMatchType, MATCH_TYPES } from './keyword-utils.js';
+import { parseKeyword, applyMatchType, MATCH_TYPES, normalizeKey, cleanKeywords } from './keyword-utils.js';
 
 test('parseKeyword detects exact match brackets', () => {
   assert.deepEqual(parseKeyword('[running shoes]'), { matchType: MATCH_TYPES.EXACT, coreWord: 'running shoes' });
@@ -28,4 +28,43 @@ test('applyMatchType wraps in quotes for phrase', () => {
 
 test('applyMatchType leaves broad match untouched', () => {
   assert.equal(applyMatchType('running shoes', MATCH_TYPES.BROAD), 'running shoes');
+});
+
+test('normalizeKey ignores case, symbols, and extra spaces', () => {
+  assert.equal(normalizeKey('Running Shoes'), 'running shoes');
+  assert.equal(normalizeKey('[running  shoes]'), 'running shoes');
+  assert.equal(normalizeKey('"RUNNING   SHOES"'), 'running shoes');
+});
+
+test('cleanKeywords removes duplicates ignoring case and symbols', () => {
+  const input = 'Running Shoes\n[running shoes]\n"RUNNING SHOES"\nrunning boots';
+  const result = cleanKeywords(input, MATCH_TYPES.BROAD);
+  assert.deepEqual(result.keywords, ['Running Shoes', 'running boots']);
+  assert.equal(result.originalCount, 4);
+  assert.equal(result.dedupedCount, 2);
+});
+
+test('cleanKeywords applies the target match type to all output', () => {
+  const input = 'shoes\nboots';
+  const result = cleanKeywords(input, MATCH_TYPES.EXACT);
+  assert.deepEqual(result.keywords, ['[shoes]', '[boots]']);
+});
+
+test('cleanKeywords strips old symbols before applying new ones', () => {
+  const input = '[shoes]\n"boots"';
+  const result = cleanKeywords(input, MATCH_TYPES.PHRASE);
+  assert.deepEqual(result.keywords, ['"shoes"', '"boots"']);
+});
+
+test('cleanKeywords drops empty lines and symbol-only lines', () => {
+  const input = 'shoes\n\n   \n[]\nboots';
+  const result = cleanKeywords(input, MATCH_TYPES.BROAD);
+  assert.deepEqual(result.keywords, ['shoes', 'boots']);
+  assert.equal(result.originalCount, 2);
+});
+
+test('cleanKeywords preserves first-occurrence order', () => {
+  const input = 'zebra\napple\nzebra\nmango';
+  const result = cleanKeywords(input, MATCH_TYPES.BROAD);
+  assert.deepEqual(result.keywords, ['zebra', 'apple', 'mango']);
 });

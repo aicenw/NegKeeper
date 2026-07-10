@@ -26,3 +26,33 @@ export function applyMatchType(coreWord, matchType) {
       return coreWord;
   }
 }
+
+export function normalizeKey(raw) {
+  const { coreWord } = parseKeyword(raw);
+  return coreWord.replace(/\s+/g, ' ').trim().toLowerCase();
+}
+
+export function cleanKeywords(rawText, targetMatchType) {
+  const lines = rawText.split('\n');
+  const seen = new Set();
+  const keywords = [];
+  let originalCount = 0;
+
+  for (const line of lines) {
+    if (line.trim() === '') continue;
+    const { coreWord } = parseKeyword(line);
+    if (coreWord === '') continue;
+
+    originalCount++;
+    const key = normalizeKey(line);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    keywords.push(applyMatchType(coreWord, targetMatchType));
+  }
+
+  return {
+    keywords,
+    originalCount,
+    dedupedCount: originalCount - keywords.length,
+  };
+}
