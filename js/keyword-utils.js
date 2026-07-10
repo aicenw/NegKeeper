@@ -56,3 +56,44 @@ export function cleanKeywords(rawText, targetMatchType) {
     dedupedCount: originalCount - keywords.length,
   };
 }
+
+function buildKeyMap(rawText) {
+  const map = new Map();
+  for (const line of rawText.split('\n')) {
+    if (line.trim() === '') continue;
+    const { coreWord } = parseKeyword(line);
+    if (coreWord === '') continue;
+    const key = normalizeKey(line);
+    if (!map.has(key)) map.set(key, line.trim());
+  }
+  return map;
+}
+
+export function compareKeywordLists(rawTextA, rawTextB) {
+  const mapA = buildKeyMap(rawTextA);
+  const mapB = buildKeyMap(rawTextB);
+
+  const common = [];
+  const onlyA = [];
+  for (const [key, display] of mapA) {
+    if (mapB.has(key)) common.push(display);
+    else onlyA.push(display);
+  }
+
+  const onlyB = [];
+  for (const [key, display] of mapB) {
+    if (!mapA.has(key)) onlyB.push(display);
+  }
+
+  return { common, onlyA, onlyB };
+}
+
+export function mergeDedupe(rawTextA, rawTextB) {
+  const mapA = buildKeyMap(rawTextA);
+  const mapB = buildKeyMap(rawTextB);
+  const merged = new Map(mapA);
+  for (const [key, display] of mapB) {
+    if (!merged.has(key)) merged.set(key, display);
+  }
+  return [...merged.values()];
+}
