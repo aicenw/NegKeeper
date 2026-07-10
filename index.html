@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NegKeeper — Negative Keyword Cleaner</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a class="navbar__brand" href="index.html">NegKeeper</a>
+    <div class="navbar__links">
+      <a class="navbar__link navbar__link--active" href="index.html">Clean</a>
+      <a class="navbar__link" href="compare.html">Compare</a>
+      <button class="navbar__history-btn" id="history-toggle" type="button">History</button>
+    </div>
+  </nav>
+
+  <main class="layout layout--split">
+    <section class="panel">
+      <h2>Input</h2>
+      <textarea id="input-box" placeholder="Paste one keyword per line"></textarea>
+      <div class="match-type-group">
+        <label><input type="radio" name="match-type" value="broad" checked /> Broad</label>
+        <label><input type="radio" name="match-type" value="phrase" /> Phrase</label>
+        <label><input type="radio" name="match-type" value="exact" /> Exact</label>
+      </div>
+      <button class="btn-primary" id="clean-btn" type="button">Clean Up</button>
+      <button class="btn-secondary" id="clear-btn" type="button">Clear</button>
+    </section>
+
+    <section class="panel">
+      <h2>Output <span class="badge" id="result-count"></span></h2>
+      <textarea id="output-box" class="output-box" readonly></textarea>
+      <button class="btn-secondary" id="copy-btn" type="button">Copy</button>
+      <select id="download-format">
+        <option value="txt">.txt</option>
+        <option value="csv">.csv</option>
+      </select>
+      <button class="btn-secondary" id="download-btn" type="button">Download</button>
+    </section>
+  </main>
+
+  <aside id="history-drawer" class="history-drawer" hidden></aside>
+</body>
+</html>

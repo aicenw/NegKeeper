@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NegKeeper — Compare Lists</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a class="navbar__brand" href="index.html">NegKeeper</a>
+    <div class="navbar__links">
+      <a class="navbar__link" href="index.html">Clean</a>
+      <a class="navbar__link navbar__link--active" href="compare.html">Compare</a>
+      <button class="navbar__history-btn" id="history-toggle" type="button">History</button>
+    </div>
+  </nav>
+
+  <main class="layout layout--split">
+    <section class="panel">
+      <h2>List A</h2>
+      <textarea id="input-a" placeholder="Paste one keyword per line"></textarea>
+    </section>
+    <section class="panel">
+      <h2>List B</h2>
+      <textarea id="input-b" placeholder="Paste one keyword per line"></textarea>
+    </section>
+  </main>
+
+  <div class="toolbar">
+    <button class="btn-primary" id="compare-btn" type="button">Compare</button>
+    <button class="btn-secondary" id="merge-btn" type="button">Merge &amp; Dedupe</button>
+  </div>
+
+  <main class="layout layout--triple" id="result-columns">
+    <section class="panel">
+      <h2>Common <span class="badge" id="common-count">0</span></h2>
+      <textarea id="common-output" class="output-box" readonly></textarea>
+      <button class="btn-secondary" data-copy-target="common-output">Copy</button>
+      <button class="btn-secondary" data-download-target="common-output" data-download-name="common">Download</button>
+    </section>
+    <section class="panel">
+      <h2>Only in A <span class="badge" id="only-a-count">0</span></h2>
+      <textarea id="only-a-output" class="output-box" readonly></textarea>
+      <button class="btn-secondary" data-copy-target="only-a-output">Copy</button>
+      <button class="btn-secondary" data-download-target="only-a-output" data-download-name="only-a">Download</button>
+    </section>
+    <section class="panel">
+      <h2>Only in B <span class="badge" id="only-b-count">0</span></h2>
+      <textarea id="only-b-output" class="output-box" readonly></textarea>
+      <button class="btn-secondary" data-copy-target="only-b-output">Copy</button>
+      <button class="btn-secondary" data-download-target="only-b-output" data-download-name="only-b">Download</button>
+    </section>
+  </main>
+
+  <main class="layout" id="merge-section" hidden>
+    <section class="panel">
+      <h2>Merged &amp; Deduped <span class="badge" id="merge-count">0</span></h2>
+      <textarea id="merge-output" class="output-box" readonly></textarea>
+      <button class="btn-secondary" data-copy-target="merge-output">Copy</button>
+      <button class="btn-secondary" data-download-target="merge-output" data-download-name="merged">Download</button>
+    </section>
+  </main>
+
+  <aside id="history-drawer" class="history-drawer" hidden></aside>
+</body>
+</html>
